@@ -2,11 +2,9 @@
 
 ## Overview
 
-This project builds a machine learning model to predict whether a U.S. domestic commercial flight will arrive **15 minutes or more late**, defined as a *significant delay*. Using January 2020 flight data, the project compares multiple models and demonstrates that **Random Forest** significantly outperforms Logistic Regression in identifying delayed flights.
+This project builds a machine learning model to predict whether a U.S. domestic commercial flight will arrive **15 minutes or more late**, defined as a *significant delay*. Using January 2020 flight data, the project compares multiple models and demonstrates that **Random Forest** significantly outperforms **Logistic Regression** in identifying delayed flights.
 
 The project emphasizes **proper evaluation under severe class imbalance**, focusing on metrics that reflect real-world usefulness rather than misleading accuracy.
-
----
 
 ## Problem Statement
 
@@ -21,8 +19,6 @@ This is a **binary classification problem**:
 - `0` → On-time arrival  
 - `1` → Arrival delayed by ≥ 15 minutes (`ARR_DELAY15`)
 
----
-
 ## Dataset
 
 - **Scope:** U.S. domestic flights  
@@ -35,8 +31,6 @@ Only **~17.5%** of flights are delayed, while **~82.5%** arrive on time.
 Because of this imbalance, **accuracy alone is not a reliable metric**.  
 Evaluation focuses on **Recall**, **F1-score**, and **ROC AUC**.
 
----
-
 ## Key Predictive Features
 
 Only features known *prior to takeoff* were used:
@@ -45,8 +39,6 @@ Only features known *prior to takeoff* were used:
 - **Origin Airport** – Congestion and weather effects  
 - **Airline Carrier** – Operational differences between airlines  
 - **Flight Distance** – Longer flights are more prone to accumulated delays  
-
----
 
 ## Models Evaluated
 
@@ -60,8 +52,6 @@ Only features known *prior to takeoff* were used:
 - Captures complex feature interactions
 - Provides substantially better real-world performance
 
----
-
 ## Model Performance Summary
 
 | Metric (Delayed Flights) | Logistic Regression | Random Forest |
@@ -74,8 +64,6 @@ Only features known *prior to takeoff* were used:
 **Key Insight:**  
 Despite similar accuracy, Logistic Regression effectively fails to identify delayed flights, while Random Forest delivers meaningful predictive value.
 
----
-
 ## Why Random Forest Performs Better
 
 Flight delays result from **non-linear interactions** such as:
@@ -83,8 +71,6 @@ Flight delays result from **non-linear interactions** such as:
 - Late departure times combined with long distances  
 
 Random Forest models these conditional relationships effectively, while Logistic Regression cannot represent them with a linear decision boundary.
-
----
 
 ## How to Run
 
